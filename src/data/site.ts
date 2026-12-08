@@ -12,7 +12,7 @@ export const SITE = {
     linkedin: "https://www.linkedin.com/in/saoko1x/",
     x: "https://x.com/saoko1x",
   },
-  djAdvent: "https://dj-advent-production.up.railway.app/",
+  djAdvent: "https://advent.saoko.xyz",
 };
 
 export type Project = {
