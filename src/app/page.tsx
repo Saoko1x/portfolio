@@ -65,11 +65,19 @@ export default function Home() {
           <ul className="mt-3 grid gap-x-8 gap-y-4 sm:grid-cols-3 md:mt-0">
             {MORE_PROJECTS.map((m) => (
               <li key={m.name}>
-                <a href={m.href} target="_blank" rel="noopener noreferrer" className="group block">
-                  <span className="font-medium group-hover:underline group-hover:underline-offset-4">{m.name}</span>
-                  <span className="ml-2 font-mono text-xs text-muted">{m.year}</span>
-                  <span className="block text-sm text-muted">{m.note}</span>
-                </a>
+                {m.href ? (
+                  <a href={m.href} target="_blank" rel="noopener noreferrer" className="group block">
+                    <span className="font-medium group-hover:underline group-hover:underline-offset-4">{m.name}</span>
+                    <span className="ml-2 font-mono text-xs text-muted">{m.year}</span>
+                    <span className="block text-sm text-muted">{m.note}</span>
+                  </a>
+                ) : (
+                  <div>
+                    <span className="font-medium">{m.name}</span>
+                    <span className="ml-2 font-mono text-xs text-muted">{m.year}</span>
+                    <span className="block text-sm text-muted">{m.note}</span>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
