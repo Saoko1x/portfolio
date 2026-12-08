@@ -1,5 +1,9 @@
+// Canonical base: explicit override, else whatever production domain Vercel assigns
+// (www.saoko.xyz today, or the .vercel.app one if the custom domain isn't attached).
+const host = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const SITE = {
-  url: "https://saoko.xyz",
+  url: host ? (host.startsWith("http") ? host : `https://${host}`) : "https://saoko.xyz",
   name: "Saoko",
   fullName: "Jorge Montañez",
   title: "Saoko | Solutions Architect & Full-Stack Engineer",
